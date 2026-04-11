@@ -1,27 +1,25 @@
 <div align="center">
   <img src="Resources/images/ConnectIn-logo.svg" alt="Connect'In Logo" width="360">
-
-  <h1>Connect'In v2 — Spring Boot API</h1>
-
+  <h1>Connect'In Java : Spring Boot API</h1>
   <p>
-    <strong>Migration complète du backend Laravel vers Spring Boot.</strong><br>
-    <em>Même frontend, nouvelle puissance sous le capot.</em>
+    <strong>Complete migration of the Laravel backend to Spring Boot.</strong><br>
+    <em>Same frontend, new power under the hood.</em>
   </p>
-
   <p>
-    <a href="#-getting-started">Installation</a> •
-    <a href="#-api-documentation">Documentation API</a> •
-    <a href="#-api-routes">Endpoints</a>
+    <a href="#getting-started">Installation</a> •
+    <a href="#api-documentation">API Documentation</a> •
+    <a href="#api-routes">Endpoints</a>
   </p>
 </div>
-
 <br>
 
-> **⚠️ Contrainte Majeure :** Le frontend fourni doit rester **strictement inchangé**. L'objectif de cette API est de reproduire fidèlement les routes et payloads attendus par le client existant, tout en améliorant la robustesse, la sécurité et la structure du code via Java Spring Boot.
+> Important: The provided frontend must remain strictly unchanged. The goal of this
+> API is to faithfully reproduce the routes and payloads expected by the existing
+> client, while improving robustness, security, and code structure using Java Spring Boot.
 
 ---
 
-## 🛠️ Stack Technique
+## Technical Stack
 
 <p align="center">
   <img src="https://img.shields.io/badge/java%2025-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 25">
@@ -33,23 +31,25 @@
 
 ---
 
-## ✨ Features & Architecture
+## Features and Architecture
 
-### Fonctionnalités Clés
-* **Authentification** : JWT (Register/Login) sécurisé par Spring Security.
-* **Utilisateurs** : Profil, upload d'avatar, recherche, suppression/anonymisation.
-* **Social** : CRUD des Posts (avec images et gestion d'équipe), Commentaires et Likes.
-* **Équipes** : Création, gestion des membres et des rôles.
-* **Data** : Seeders de données idempotents pour une démo immédiate.
+### Key Features
+- Authentication: JWT (Register/Login) secured by Spring Security
+- Users: Profile management, avatar upload, search, deletion and anonymization
+- Social: Full CRUD for Posts (with image support and team management), Comments and Likes
+- Teams: Creation, member and role management
+- Data: Idempotent data seeders for immediate demo use
 
-### 🚀 Les "Plus" (Bonus)
-* Cache applicatif avec Spring (`@Cacheable` / `@CacheEvict`).
-* Tests unitaires couverts par JUnit + Mockito.
-* Gestion d'erreurs JSON uniformisée et globale.
-* Conteneurisation complète (Dev & Prod) pilotée par Makefile.
+### Bonus Features
+- Application cache with Spring (@Cacheable and @CacheEvict)
+- Unit tests covered by JUnit and Mockito
+- Unified global JSON error handling
+- Full containerization for both development and production environments via Makefile
 
-### 🏗️ Architecture (Modular Monolith)
-L'application est structurée par **domaine métier**, isolant chaque composant (Controller, Service, Repository, DTO) dans un module cohérent tout en conservant un déploiement unique :
+### Architecture (Modular Monolith)
+The application is structured by business domain, isolating each component
+(Controller, Service, Repository, DTO) into a coherent module while maintaining
+a single deployment unit:
 ```text
 backend/src/main/java/com/connect_in/backend/
  ├── auth/
@@ -63,37 +63,37 @@ backend/src/main/java/com/connect_in/backend/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-### Prérequis
+### Prerequisites
 
-- **Docker Desktop** (pour la BDD et le déploiement)
-- **Node.js** (pour lancer le frontend fourni)
+- Docker Desktop (for the database and deployment)
+- Node.js (to run the provided frontend)
 
-### Installation rapide
+### Quick Installation
 
 ```bash
 git clone <PRIVATE_REPO_URL>
 cd connect-in-java
 ```
 
-### Commandes (Makefile)
+### Commands (Makefile)
 
-Un `Makefile` est fourni pour simplifier l'expérience développeur (DX).
+A Makefile is provided to simplify the developer experience.
 
-| Commande | Description |
+| Command | Description |
 |:---:|:---:|
-| `make dev` | Lance l'environnement de développement (avec Hot-Reload) |
-| `make prod` | Lance l'environnement de production |
-| `make down` / `make down-dev` | Stoppe les conteneurs (Prod / Dev) |
-| `make reset` / `make reset-dev`| Réinitialise la base de données (Prod / Dev) |
-| `make clean` | Purge les images et les volumes Docker |
-| `make logs` / `make logs-db` | Affiche les logs en direct (Backend / BDD) |
+| `make dev` | Start the development environment (with Hot-Reload) |
+| `make prod` | Start the production environment |
+| `make down` / `make down-dev` | Stop the containers (Production / Development) |
+| `make reset` / `make reset-dev` | Reset the database (Production / Development) |
+| `make clean` | Purge Docker images and volumes |
+| `make logs` / `make logs-db` | Show live logs (Backend / Database) |
 
-*Alternative sans Makefile :*
+Alternative without Makefile:
 
 ```bash
-# Développement
+# Development
 docker compose -f docker-compose.dev.yml up --build --force-recreate
 
 # Production
@@ -102,52 +102,52 @@ docker compose up --build --force-recreate
 
 ---
 
-## 🔑 Seed Accounts
+## Seed Accounts
 
-Pour tester l'application immédiatement, utilisez ces comptes générés par les seeders :
+Use these accounts generated by the seeders to test the application immediately:
 
-* 📧 `sofian@test.com` | 🔒 `password123`
-* 📧 `alice@test.com` | 🔒 `password123`
-* 📧 `bob@test.com` | 🔒 `password123`
-* 📧 `shanisya@test.com` | 🔒 `password123`
+- sofian@test.com | password123
+- alice@test.com | password123
+- bob@test.com | password123
+- shanisya@test.com | password123
 
 ---
 
-## 📚 API Documentation
+## API Documentation
 
-Une fois l'application lancée, l'interface **Swagger UI** est disponible en local pour tester les routes :
+Once the application is running, the Swagger UI is available locally to test all routes:
 
-| Type | Ressource | Lien |
+| Type | Resource | Link |
 |:---:|:---:|:---:|
-| Swagger local | UI interactive | [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) |
-| Swagger local | JSON brut (OpenAPI) | [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) |
-| Aperçu API | Users / Admin | [Resources/images/api/api-docs-users-admin.jpg](Resources/images/api/api-docs-users-admin.jpg) |
-| Aperçu API | Posts / Teams | [Resources/images/api/api-docs-posts-teams.jpg](Resources/images/api/api-docs-posts-teams.jpg) |
-| Export documentation | PDF API | [Resources/docs/ApiDocumentation.pdf](Resources/docs/ApiDocumentation.pdf) |
-| Export documentation | Markdown API | [Resources/notes/ApiDocumentation.md](Resources/notes/ApiDocumentation.md) |
+| Swagger local | Interactive UI | [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) |
+| Swagger local | Raw JSON (OpenAPI) | [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) |
+| API Preview | Users / Admin | [Resources/images/api/api-docs-users-admin.jpg](Resources/images/api/api-docs-users-admin.jpg) |
+| API Preview | Posts / Teams | [Resources/images/api/api-docs-posts-teams.jpg](Resources/images/api/api-docs-posts-teams.jpg) |
+| Documentation Export | PDF API | [Resources/docs/ApiDocumentation.pdf](Resources/docs/ApiDocumentation.pdf) |
+| Documentation Export | Markdown API | [Resources/notes/ApiDocumentation.md](Resources/notes/ApiDocumentation.md) |
 
-### 📄 Documentation Projet
+### Project Documentation
 
-| Document | Format PDF | Format Markdown |
+| Document | PDF Format | Markdown Format |
 |:---:|:---:|:---:|
 | Connect'In Version 2 | [Resources/docs/ConnectInVersion2.pdf](Resources/docs/ConnectInVersion2.pdf) | [Resources/notes/ConnectInVersion2.md](Resources/notes/ConnectInVersion2.md) |
-| Sujet du projet | [Resources/docs/project.pdf](Resources/docs/project.pdf) | [Resources/notes/project.md](Resources/notes/project.md) |
+| Project Subject | [Resources/docs/project.pdf](Resources/docs/project.pdf) | [Resources/notes/project.md](Resources/notes/project.md) |
 
 ---
 
-## 🗄️ Database Diagram
+## Database Diagram
 
 <p align="center">
   <img src="Resources/images/db/db-diagram-1.jpg" alt="Database Diagram" width="900">
 </p>
 
-Vue alternative : [Resources/images/db/db-diagram-2.jpg](Resources/images/db/db-diagram-2.jpg)
+Alternative view: [Resources/images/db/db-diagram-2.jpg](Resources/images/db/db-diagram-2.jpg)
 
 ---
 
-## 🛣️ API Routes
+## API Routes
 
-### 🔐 Auth & Users
+### Auth and Users
 
 | Method | Endpoint | Description |
 |:---:|:---:|:---:|
@@ -159,7 +159,7 @@ Vue alternative : [Resources/images/db/db-diagram-2.jpg](Resources/images/db/db-
 | `DELETE` | `/api/user` | Delete account |
 | `GET` | `/api/users/search?q=` | Search users |
 
-### 📝 Posts & Comments
+### Posts and Comments
 
 | Method | Endpoint | Description |
 |:---:|:---:|:---:|
@@ -173,7 +173,7 @@ Vue alternative : [Resources/images/db/db-diagram-2.jpg](Resources/images/db/db-
 | `PUT` | `/api/comments/{id}` | Update comment |
 | `DELETE` | `/api/comments/{id}` | Delete comment |
 
-### ❤️ Likes & 🛡️ Teams
+### Likes and Teams
 
 | Method | Endpoint | Description |
 |:---:|:---:|:---:|
@@ -187,11 +187,16 @@ Vue alternative : [Resources/images/db/db-diagram-2.jpg](Resources/images/db/db-
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
-├── backend/        # Code source de l'API Spring Boot
-├── frontend/       # Code source du client (Ne pas modifier)
-└── Resources/      # Documentation, Diagrammes DB, Captures d'écran, Collections Bruno
+├── backend/        # Spring Boot API source code
+├── frontend/       # Frontend client source code (do not modify)
+└── Resources/      # Documentation, DB diagrams, screenshots, Bruno collections
 ```
 
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
