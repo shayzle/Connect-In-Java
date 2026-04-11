@@ -35,7 +35,7 @@
 
 ## About the Project
 
-Connect'In v2 is the complete migration of the original Laravel backend to Spring Boot,
+Connect'In Java is the complete migration of the original Laravel backend to Spring Boot,
 while keeping the same frontend unchanged. This project was built as a binôme school
 project at Web@cadémie by Epitech, Paris. The objective was to reproduce all existing
 API routes and payloads expected by the frontend client, while improving robustness,
